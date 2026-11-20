@@ -23,8 +23,9 @@
         .DataSource(Model))
     <br />
 
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/EmptyValues/Download")" method="post">
-        @Html.AntiForgeryToken()
+    <form id="frmExcelExport"
+          asp-area="GridExport" asp-controller="EmptyValues" asp-action="Download"
+          method="post">
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@customer" />
         <input type="hidden" name="Sort" value="@sort" />

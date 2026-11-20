@@ -7,8 +7,9 @@
 
 @section body {
 
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/ExistingFile/Download")" method="post">
-        @Html.AntiForgeryToken()
+    <form id="frmExcelExport"
+          asp-area="GridExport" asp-controller="ExistingFile" asp-action="Download"
+          method="post">
         @(f.Button().ID("btnExport").Text("下载示例菜单").ClickHandler("onExportCurrent"))
     </form>
     <p id="labExportResult" role="status" aria-live="polite"></p>

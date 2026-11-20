@@ -26,8 +26,9 @@
         .DataSource(DataSourceUtil.GetDataTable()))
     <br />
 
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/StudentGroupHeaders/Download")" method="post">
-        @Html.AntiForgeryToken()
+    <form id="frmExcelExport"
+          asp-area="GridExport" asp-controller="StudentGroupHeaders" asp-action="Download"
+          method="post">
         <input type="hidden" name="Scope" value="all" />
         <input type="hidden" name="Customer" value="C001" />
         <input type="hidden" name="Sort" value="id" />

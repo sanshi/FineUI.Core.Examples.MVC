@@ -30,8 +30,9 @@
             new CheckItem { Text = "客户名称", Value = "CustomerName", Selected = true },
             new CheckItem { Text = "订单金额", Value = "Amount", Selected = true },
             new CheckItem { Text = "下单日期", Value = "CreatedAt", Selected = true }))
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/SelectColumns/Download")" method="post">
-        @Html.AntiForgeryToken()
+    <form id="frmExcelExport"
+          asp-area="GridExport" asp-controller="SelectColumns" asp-action="Download"
+          method="post">
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@customer" />
         <input type="hidden" name="Sort" value="@sort" />
