@@ -1,6 +1,6 @@
+@model IEnumerable<DemoOrder>
 @using ExcelExportExamples
 @{
-    const string scenario = "CurrentPageAndAll";
     string customer = "C001";
     string sort = "id";
     string variant = "";
@@ -8,7 +8,7 @@
         ? requestedPage : 0;
     string[] columnIds = new[] { "OrderNo", "CustomerName", "Amount", "CreatedAt" };
     ViewBag.Title = "当前页与全部结果";
-    ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/ExcelExamplesController.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/CurrentPageAndAllController.cs;~/Code/ExcelExampleData.cs;~/res/js/excel-export-demo.js";
     var f = Html.F();
 }
 
@@ -22,16 +22,16 @@
     @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
         .DataIDField("Id")
         .Columns(
-            f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExportDemo.Title("OrderNo", variant)).Width(148),
-            f.RenderField().ColumnID("CustomerName").DataField("CustomerName").HeaderText(ExcelExportDemo.Title("CustomerName", variant)).Width(148),
-            f.RenderField().ColumnID("Amount").DataField("Amount").HeaderText(ExcelExportDemo.Title("Amount", variant)).Width(148),
-            f.RenderField().ColumnID("CreatedAt").DataField("CreatedAt").HeaderText(ExcelExportDemo.Title("CreatedAt", variant)).Width(148).FieldType(FieldType.Date).Renderer(Renderer.Date).RendererArgument("yyyy-MM-dd")
+            f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExampleData.Title("OrderNo")).Width(148),
+            f.RenderField().ColumnID("CustomerName").DataField("CustomerName").HeaderText(ExcelExampleData.Title("CustomerName")).Width(148),
+            f.RenderField().ColumnID("Amount").DataField("Amount").HeaderText(ExcelExampleData.Title("Amount")).Width(148),
+            f.RenderField().ColumnID("CreatedAt").DataField("CreatedAt").HeaderText(ExcelExampleData.Title("CreatedAt")).Width(148).FieldType(FieldType.Date).Renderer(Renderer.Date).RendererArgument("yyyy-MM-dd")
         )
-        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+        .DataSource(Model))
     <br />
 
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
-          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/CurrentPageAndAll/Download")" method="post"
+          data-customer="@customer" data-sort="@sort"
           data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
           data-follow-layout="false" data-target-column="">
         @Html.AntiForgeryToken()

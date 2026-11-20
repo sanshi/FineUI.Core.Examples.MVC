@@ -1,6 +1,6 @@
 @{
     ViewBag.Title = "学生成绩多级表头";
-    ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/ExcelExamplesController.cs;~/Code/StudentExcelExport.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/StudentGroupHeadersController.cs;~/Code/ExcelExampleData.cs;~/res/js/excel-export-demo.js";
     var f = Html.F();
 }
 
@@ -26,8 +26,8 @@
         .DataSource(DataSourceUtil.GetDataTable()))
     <br />
 
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
-          data-scenario="StudentGroupHeaders" data-customer="C001" data-sort="id" data-page="0" data-variant=""
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/StudentGroupHeaders/Download")" method="post"
+          data-customer="C001" data-sort="id" data-page="0" data-variant=""
           data-columns="Number,Name,Gender,ChineseScore,MathScore,TotalScore,Major,LogTime" data-follow-layout="false" data-target-column="">
         @Html.AntiForgeryToken()
         @(f.Button().ID("btnExport").Text("下载学生成绩").ClickHandler("onExportAll"))

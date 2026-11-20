@@ -1,6 +1,6 @@
 @{
     ViewBag.Title = "学生表格与分组图片";
-    ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/ExcelExamplesController.cs;~/Code/StudentExcelExport.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/StudentImagesController.cs;~/Code/ExcelExampleData.cs;~/res/js/excel-export-demo.js";
     var f = Html.F();
 }
 
@@ -22,8 +22,8 @@
         .DataSource(DataSourceUtil.GetDataTable()))
     <br />
 
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
-          data-scenario="StudentImages" data-customer="C001" data-sort="id" data-page="0" data-variant=""
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/StudentImages/Download")" method="post"
+          data-customer="C001" data-sort="id" data-page="0" data-variant=""
           data-columns="Number,Name,Gender,EntranceYear,AtSchool,Major,Group,LogTime" data-follow-layout="true" data-target-column="Group">
         @Html.AntiForgeryToken()
         @(f.Button().ID("btnHideColumn").Text("隐藏分组列").ClickHandler("onHideExcelColumn").CssClass("marginr"))

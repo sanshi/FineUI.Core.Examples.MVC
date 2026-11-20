@@ -1,13 +1,13 @@
+@model System.Data.DataTable
 @using ExcelExportExamples
 @{
-    const string scenario = "DataTable";
     string customer = "C001";
     string sort = "id";
     string variant = "";
     int pageIndex = 0;
     string[] columnIds = new[] { "Name", "Amount", "CreatedAt" };
     ViewBag.Title = "DataTable 数据源";
-    ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/ExcelExamplesController.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/DataTableController.cs;~/Code/ExcelExampleData.cs;~/res/js/excel-export-demo.js";
     var f = Html.F();
 }
 
@@ -17,14 +17,14 @@
 
         .Columns(
             f.RenderField().ColumnID("Name").DataField("Name").HeaderText("姓名").Width(148),
-            f.RenderField().ColumnID("Amount").DataField("Amount").HeaderText(ExcelExportDemo.Title("Amount", variant)).Width(148),
-            f.RenderField().ColumnID("CreatedAt").DataField("CreatedAt").HeaderText(ExcelExportDemo.Title("CreatedAt", variant)).Width(148).FieldType(FieldType.Date).Renderer(Renderer.Date).RendererArgument("yyyy-MM-dd")
+            f.RenderField().ColumnID("Amount").DataField("Amount").HeaderText(ExcelExampleData.Title("Amount")).Width(148),
+            f.RenderField().ColumnID("CreatedAt").DataField("CreatedAt").HeaderText(ExcelExampleData.Title("CreatedAt")).Width(148).FieldType(FieldType.Date).Renderer(Renderer.Date).RendererArgument("yyyy-MM-dd")
         )
-        .DataSource(ExcelExportDemo.CreateTable(false)))
+        .DataSource(Model))
     <br />
 
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
-          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/DataTable/Download")" method="post"
+          data-customer="@customer" data-sort="@sort"
           data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
           data-follow-layout="false" data-target-column="">
         @Html.AntiForgeryToken()
