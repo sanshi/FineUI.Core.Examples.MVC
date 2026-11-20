@@ -7,6 +7,7 @@
     int pageIndex = 0;
     string[] columnIds = System.Array.Empty<string>();
     ViewBag.Title = "已有文件下载";
+    var f = Html.F();
     ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/ExcelExamplesController.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
 }
 
@@ -17,13 +18,13 @@
           data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
           data-follow-layout="false" data-target-column="">
         @Html.AntiForgeryToken()
-        <button type="button" id="btnExport" data-export="current">下载示例菜单</button>
+        @(f.Button().ID("btnExport").Text("下载示例菜单").ClickHandler("onExportCurrent"))
     </form>
     <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
-    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+    <script src="~/res/js/excel-export-demo.js"></script>
 }
 
 @section exampleDescription {

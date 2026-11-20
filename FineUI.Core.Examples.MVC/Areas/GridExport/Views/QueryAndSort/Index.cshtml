@@ -13,14 +13,12 @@
 
 @section body {
 
-    <form method="get">
-        <label for="ddlCustomer">客户</label>
-        <select id="ddlCustomer" name="customer" class="marginr">
-            <option selected="@(customer == "C001")" value="C001">晨光商贸</option>
-            <option selected="@(customer == "C002")" value="C002">星河科技</option>
-        </select>
-        <button id="btnSearch" type="submit">查询</button>
-    </form>
+
+    @(f.DropDownList().ID("ddlCustomer").Label("客户").Width(190)
+        .Items(new ListItem { Text = "晨光商贸", Value = "C001" }, new ListItem { Text = "星河科技", Value = "C002" })
+        .SelectedValue(customer))
+    @(f.Button().ID("btnSearch").Text("查询").ClickHandler("onSearchExcelCustomer"))
+    <br />
     @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
         .DataIDField("Id")
         .Columns(
@@ -30,19 +28,20 @@
             f.RenderField().ColumnID("Status").DataField("Status").HeaderText(ExcelExportDemo.Title("Status", variant)).Width(148)
         )
         .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+    <br />
 
     <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
           data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
           data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
           data-follow-layout="false" data-target-column="">
         @Html.AntiForgeryToken()
-        <button type="button" id="btnExportAll" data-export="all">导出全部结果</button>
+        @(f.Button().ID("btnExportAll").Text("导出全部结果").ClickHandler("onExportAll"))
     </form>
     <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
-    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+    <script src="~/res/js/excel-export-demo.js"></script>
 }
 
 @section exampleDescription {

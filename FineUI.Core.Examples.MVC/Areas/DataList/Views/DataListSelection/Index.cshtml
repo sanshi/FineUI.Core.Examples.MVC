@@ -32,6 +32,7 @@
                         F.DataListItem().Value("guangzhou").Text("广州")
                     ))
         ))
+    <br />
     @(F.Button().ID("btnRead").Text("读取选择").CssClass("marginr")
         .OnClick(Url.Action("btnRead_Click"),
             Parameter.FromFunction("single", "getSingleSelection"),

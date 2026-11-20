@@ -19,6 +19,7 @@
         .DataSource(ViewBag.Grid1DataSource)
         .Listener("rowmove", "onRowOrderChanged")
         .Listener("dataload", "onRowOrderChanged"))
+    <br />
     @(F.Button().ID("btnSaveToDB").Text("保存数据").CssClass("marginr").ClickHandler("onSaveToDBClick"))
     @(F.Button().ID("btnRefresh").Text("刷新本页面（请先点击保存按钮）").ClickHandler("onRefreshClick"))
 

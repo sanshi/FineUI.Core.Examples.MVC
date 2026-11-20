@@ -181,6 +181,13 @@
                         TabStrip1.Tabs.Add(tab);
 
 
+                        // Excel 专题由同一个控制器提供，例如 NumbersAndDates 的实际后台是 ExcelExamplesController.cs。
+                        // 页面已经通过 sourcefiles 指定该文件，省去按路由名称推导的空标签。
+                        if (areaName == "GridExport")
+                        {
+                            continue;
+                        }
+
                         string controllerFilePath = String.Empty;
                         if (areaName == "Mobile")
                         {

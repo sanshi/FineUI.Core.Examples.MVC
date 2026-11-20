@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
 {
     [Area("GridExport")]
-    public sealed class ExcelExamplesController : Controller
+    public sealed class ExcelExamplesController : FineUI.Core.Examples.MVC.Controllers.BaseController
     {
         private readonly IWebHostEnvironment _environment;
 

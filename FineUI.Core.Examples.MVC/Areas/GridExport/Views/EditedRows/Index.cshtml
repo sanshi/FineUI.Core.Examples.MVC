@@ -21,19 +21,20 @@
             f.RenderField().ColumnID("Amount").DataField("Amount").HeaderText(ExcelExportDemo.Title("Amount", variant)).Width(148).FieldType(FieldType.Double).Editor(f.NumberBox().ID("nbxAmount").DecimalPrecision(2))
         )
         .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+    <br />
 
     <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
           data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
           data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
           data-follow-layout="false" data-target-column="">
         @Html.AntiForgeryToken()
-        <button type="button" id="btnExport" data-export="current">导出 Excel</button>
+        @(f.Button().ID("btnExport").Text("导出 Excel").ClickHandler("onExportCurrent"))
     </form>
     <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
-    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+    <script src="~/res/js/excel-export-demo.js"></script>
 }
 
 @section exampleDescription {
