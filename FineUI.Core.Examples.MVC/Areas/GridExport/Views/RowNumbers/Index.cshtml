@@ -28,11 +28,19 @@
         .DataSource(Model))
     <br />
 
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/RowNumbers/Download")" method="post"
-          data-customer="@customer" data-sort="@sort"
-          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
-          data-follow-layout="false" data-target-column="">
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/RowNumbers/Download")" method="post">
         @Html.AntiForgeryToken()
+        <input type="hidden" name="Scope" value="current" />
+        <input type="hidden" name="Customer" value="@customer" />
+        <input type="hidden" name="Sort" value="@sort" />
+        <input type="hidden" name="PageIndex" value="@pageIndex" />
+        <input type="hidden" name="Variant" value="@variant" />
+
+        @foreach (var columnId in columnIds)
+        {
+            <input type="hidden" name="ColumnIds" value="@columnId" />
+        }
+
         @(f.Button().ID("btnPageSequence").Text("导出页内序号").ClickHandler("onExportCurrent").CssClass("marginr"))
         @(f.Button().ID("btnQuerySequence").Text("导出查询位置序号").ClickHandler("onExportQuerySequence"))
     </form>
@@ -41,6 +49,36 @@
 
 @section script {
     <script src="~/res/js/excel-export-demo.js"></script>
+    <script>
+        function onExportCurrent(event) {
+            return downloadOrders();
+        }
+
+        function onExportQuerySequence(event) {
+            return downloadOrders('query');
+        }
+
+        function downloadOrders(variant = '') {
+            const form = document.getElementById('frmExcelExport');
+            const data = new FormData(form);
+            if (variant !== undefined) {
+                data.set('Variant', variant);
+            }
+            return postExcelDownload(form.action, data);
+        }
+
+        function onExcelFirstPage(event) {
+            navigateExcelExample('pageIndex', 0);
+        }
+
+        function onExcelSecondPage(event) {
+            navigateExcelExample('pageIndex', 1);
+        }
+
+        function onExcelThirdPage(event) {
+            navigateExcelExample('pageIndex', 2);
+        }
+    </script>
 }
 
 @section exampleDescription {

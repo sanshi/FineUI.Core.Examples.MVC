@@ -24,11 +24,20 @@
         .DataSource(Model))
     <br />
 
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/EngineComparison/Download")" method="post"
-          data-customer="@customer" data-sort="@sort"
-          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
-          data-follow-layout="false" data-target-column="">
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/EngineComparison/Download")" method="post">
         @Html.AntiForgeryToken()
+        <input type="hidden" name="Engine" />
+        <input type="hidden" name="Scope" value="current" />
+        <input type="hidden" name="Customer" value="@customer" />
+        <input type="hidden" name="Sort" value="@sort" />
+        <input type="hidden" name="PageIndex" value="@pageIndex" />
+        <input type="hidden" name="Variant" value="@variant" />
+
+        @foreach (var columnId in columnIds)
+        {
+            <input type="hidden" name="ColumnIds" value="@columnId" />
+        }
+
         @(f.Button().ID("btnExportMini").Text("使用 MiniExcel 导出").ClickHandler("onExportMiniExcel").CssClass("marginr"))
         @(f.Button().ID("btnExportClosed").Text("使用 ClosedXML 导出").ClickHandler("onExportClosedXml"))
     </form>
@@ -37,6 +46,22 @@
 
 @section script {
     <script src="~/res/js/excel-export-demo.js"></script>
+    <script>
+        function onExportMiniExcel(event) {
+            return downloadOrders('miniexcel');
+        }
+
+        function onExportClosedXml(event) {
+            return downloadOrders('closedxml');
+        }
+
+        function downloadOrders(engine) {
+            const form = document.getElementById('frmExcelExport');
+            form.elements.namedItem('Engine').value = engine;
+            // 表单提交到本页 EngineComparisonController.Download。
+            return postExcelDownload(form.action, new FormData(form));
+        }
+    </script>
 }
 
 @section exampleDescription {

@@ -25,11 +25,19 @@
         .DataSource(Model))
     <br />
 
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/ColumnOrder/Download")" method="post"
-          data-customer="@customer" data-sort="@sort"
-          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
-          data-follow-layout="true" data-target-column="">
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/ColumnOrder/Download")" method="post">
         @Html.AntiForgeryToken()
+        <input type="hidden" name="Scope" value="current" />
+        <input type="hidden" name="Customer" value="@customer" />
+        <input type="hidden" name="Sort" value="@sort" />
+        <input type="hidden" name="PageIndex" value="@pageIndex" />
+        <input type="hidden" name="Variant" value="@variant" />
+
+        @foreach (var columnId in columnIds)
+        {
+            <input type="hidden" name="ColumnIds" value="@columnId" />
+        }
+
         @(f.Button().ID("btnExportCurrent").Text("导出当前页").ClickHandler("onExportCurrent").CssClass("marginr"))
         @(f.Button().ID("btnExportAll").Text("导出全部结果").ClickHandler("onExportAll"))
     </form>
@@ -38,6 +46,30 @@
 
 @section script {
     <script src="~/res/js/excel-export-demo.js"></script>
+    <script>
+        function onExportCurrent(event) {
+            return downloadOrders('current');
+        }
+
+        function onExportAll(event) {
+            return downloadOrders('all');
+        }
+
+        function downloadOrders(scope) {
+            const form = document.getElementById('frmExcelExport');
+            const data = new FormData(form);
+            data.set('Scope', scope);
+
+            // 按表格当前列顺序取可见列，范围限于表单声明的导出列。
+            const candidates = new Set(data.getAll('ColumnIds'));
+            const visibleColumns = visibleExportColumns(F.ui.Grid1, candidates);
+            if (!setExcelExportColumns(data, visibleColumns)) {
+                return;
+            }
+
+            return postExcelDownload(form.action, data);
+        }
+    </script>
 }
 
 @section exampleDescription {

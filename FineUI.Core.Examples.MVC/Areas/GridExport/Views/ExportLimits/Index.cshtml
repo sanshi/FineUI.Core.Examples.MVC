@@ -23,11 +23,19 @@
         .DataSource(Model))
     <br />
 
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/ExportLimits/Download")" method="post"
-          data-customer="@customer" data-sort="@sort"
-          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
-          data-follow-layout="false" data-target-column="">
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/ExportLimits/Download")" method="post">
         @Html.AntiForgeryToken()
+        <input type="hidden" name="Scope" value="current" />
+        <input type="hidden" name="Customer" value="@customer" />
+        <input type="hidden" name="Sort" value="@sort" />
+        <input type="hidden" name="PageIndex" value="@pageIndex" />
+        <input type="hidden" name="Variant" value="@variant" />
+
+        @foreach (var columnId in columnIds)
+        {
+            <input type="hidden" name="ColumnIds" value="@columnId" />
+        }
+
         @(f.Button().ID("btnLimitRows").Text("测试行数上限").ClickHandler("onExportRowLimit").CssClass("marginr"))
         @(f.Button().ID("btnLimitBytes").Text("测试文件大小上限").ClickHandler("onExportByteLimit").CssClass("marginr"))
         @(f.Button().ID("btnExport").Text("导出 Excel").ClickHandler("onExportCurrent"))
@@ -37,6 +45,28 @@
 
 @section script {
     <script src="~/res/js/excel-export-demo.js"></script>
+    <script>
+        function onExportCurrent(event) {
+            return downloadOrders();
+        }
+
+        function onExportRowLimit(event) {
+            return downloadOrders('rows');
+        }
+
+        function onExportByteLimit(event) {
+            return downloadOrders('bytes');
+        }
+
+        function downloadOrders(variant = '') {
+            const form = document.getElementById('frmExcelExport');
+            const data = new FormData(form);
+            if (variant !== undefined) {
+                data.set('Variant', variant);
+            }
+            return postExcelDownload(form.action, data);
+        }
+    </script>
 }
 
 @section exampleDescription {

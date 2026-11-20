@@ -30,11 +30,19 @@
         .DataSource(Model))
     <br />
 
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/QueryAndSort/Download")" method="post"
-          data-customer="@customer" data-sort="@sort"
-          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
-          data-follow-layout="false" data-target-column="">
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/QueryAndSort/Download")" method="post">
         @Html.AntiForgeryToken()
+        <input type="hidden" name="Scope" value="all" />
+        <input type="hidden" name="Customer" value="@customer" />
+        <input type="hidden" name="Sort" value="@sort" />
+        <input type="hidden" name="PageIndex" value="@pageIndex" />
+        <input type="hidden" name="Variant" value="@variant" />
+
+        @foreach (var columnId in columnIds)
+        {
+            <input type="hidden" name="ColumnIds" value="@columnId" />
+        }
+
         @(f.Button().ID("btnExportAll").Text("导出全部结果").ClickHandler("onExportAll"))
     </form>
     <p id="labExportResult" role="status" aria-live="polite"></p>
@@ -42,6 +50,16 @@
 
 @section script {
     <script src="~/res/js/excel-export-demo.js"></script>
+    <script>
+        function onExportAll(event) {
+            const form = document.getElementById('frmExcelExport');
+            return postExcelDownload(form.action, new FormData(form));
+        }
+
+        function onSearchExcelCustomer(event) {
+            navigateExcelExample('customer', F.ui.ddlCustomer.getValue());
+        }
+    </script>
 }
 
 @section exampleDescription {

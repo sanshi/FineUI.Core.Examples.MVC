@@ -26,10 +26,23 @@
         .DataSource(DataSourceUtil.GetDataTable()))
     <br />
 
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/StudentGroupHeaders/Download")" method="post"
-          data-customer="C001" data-sort="id" data-page="0" data-variant=""
-          data-columns="Number,Name,Gender,ChineseScore,MathScore,TotalScore,Major,LogTime" data-follow-layout="false" data-target-column="">
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/StudentGroupHeaders/Download")" method="post">
         @Html.AntiForgeryToken()
+        <input type="hidden" name="Scope" value="all" />
+        <input type="hidden" name="Customer" value="C001" />
+        <input type="hidden" name="Sort" value="id" />
+        <input type="hidden" name="PageIndex" value="0" />
+        <input type="hidden" name="Variant" value="" />
+
+        <input type="hidden" name="ColumnIds" value="Number" />
+        <input type="hidden" name="ColumnIds" value="Name" />
+        <input type="hidden" name="ColumnIds" value="Gender" />
+        <input type="hidden" name="ColumnIds" value="ChineseScore" />
+        <input type="hidden" name="ColumnIds" value="MathScore" />
+        <input type="hidden" name="ColumnIds" value="TotalScore" />
+        <input type="hidden" name="ColumnIds" value="Major" />
+        <input type="hidden" name="ColumnIds" value="LogTime" />
+
         @(f.Button().ID("btnExport").Text("下载学生成绩").ClickHandler("onExportAll"))
     </form>
     <p id="labExportResult" role="status" aria-live="polite"></p>
@@ -38,6 +51,12 @@
 @section script {
     <script src="~/res/js/grid.js"></script>
     <script src="~/res/js/excel-export-demo.js"></script>
+    <script>
+        function onExportAll(event) {
+            const form = document.getElementById('frmExcelExport');
+            return postExcelDownload(form.action, new FormData(form));
+        }
+    </script>
 }
 
 @section exampleDescription {

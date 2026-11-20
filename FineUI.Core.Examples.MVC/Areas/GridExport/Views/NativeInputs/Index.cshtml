@@ -22,11 +22,19 @@
         .DataSource(Model))
     <br />
 
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/NativeInputs/Download")" method="post" data-input-mode="quantity"
-          data-customer="@customer" data-sort="@sort"
-          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
-          data-follow-layout="false" data-target-column="">
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/NativeInputs/Download")" method="post">
         @Html.AntiForgeryToken()
+        <input type="hidden" name="Scope" value="current" />
+        <input type="hidden" name="Customer" value="@customer" />
+        <input type="hidden" name="Sort" value="@sort" />
+        <input type="hidden" name="PageIndex" value="@pageIndex" />
+        <input type="hidden" name="Variant" value="@variant" />
+
+        @foreach (var columnId in columnIds)
+        {
+            <input type="hidden" name="ColumnIds" value="@columnId" />
+        }
+
         @(f.Button().ID("btnExport").Text("导出 Excel").ClickHandler("onExportCurrent"))
     </form>
     <p id="labExportResult" role="status" aria-live="polite"></p>
@@ -34,6 +42,29 @@
 
 @section script {
     <script src="~/res/js/excel-export-demo.js"></script>
+    <script>
+        function onExportCurrent(event) {
+            const form = document.getElementById('frmExcelExport');
+            const data = new FormData(form);
+
+            // 例如行 ID 为 3 的数量以 Inputs[3] 提交，后台按行 ID 读取。
+            const grid = F.ui.Grid1;
+            grid.getRowEls().each(function () {
+                const input = this.querySelector('.excel-quantity');
+                const row = grid.getRowData(window.jQuery(this));
+                if (input && row) {
+                    data.append('Inputs[' + row.id + ']', input.value);
+                }
+            });
+
+            return postExcelDownload(form.action, data);
+        }
+
+        function renderExcelQuantity(value) {
+            const quantity = Number(value);
+            return '<input class="excel-quantity" type="number" min="0" max="1000000" aria-label="数量" value="' + quantity + '">';
+        }
+    </script>
 }
 
 @section exampleDescription {
