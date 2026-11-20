@@ -75,6 +75,12 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
         [HttpGet("GridExport/Images")]
         public IActionResult Images() => Example(nameof(Images));
 
+        [HttpGet("GridExport/StudentGroupHeaders")]
+        public IActionResult StudentGroupHeaders() => Example(nameof(StudentGroupHeaders));
+
+        [HttpGet("GridExport/StudentImages")]
+        public IActionResult StudentImages() => Example(nameof(StudentImages));
+
         [HttpGet("GridExport/EmptyValues")]
         public IActionResult EmptyValues() => Example(nameof(EmptyValues));
 

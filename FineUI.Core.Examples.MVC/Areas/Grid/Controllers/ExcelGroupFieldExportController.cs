@@ -1,3 +1,4 @@
+using ExcelExportExamples;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json.Linq;
 using System;
@@ -18,10 +19,8 @@ namespace FineUI.Core.Examples.MVC.Areas.Grid.Controllers
 
             //string TH_HTML = "<th>{0}</th>";
             string TD_HTML = "<td>{0}</td>";
-            //string TD_IMAGE_HTML = "<td><img src=\"{0}\"></td>";
 
             StringBuilder sb = new StringBuilder();
-            sb.Append("<meta http-equiv=\"Content-Type\" content=\"application/vnd.ms-excel;charset=utf-8\"/>");
             sb.Append("<table cellspacing=\"0\" rules=\"all\" border=\"1\" style=\"border-collapse:collapse;\">");
 
             MultiHeaderTable mht = new MultiHeaderTable();
@@ -40,7 +39,7 @@ namespace FineUI.Core.Examples.MVC.Areas.Grid.Controllers
                         rowspan != 1 ? " rowspan=\"" + rowspan + "\"" : "",
                         colspan != 1 ? " colspan=\"" + colspan + "\"" : "",
                         colspan != 1 ? " style=\"text-align:center;\"" : "",
-                        column.Value<string>("text"));
+                        System.Net.WebUtility.HtmlEncode(column.Value<string>("text")));
                 }
                 sb.Append("</tr>");
             }
@@ -61,7 +60,7 @@ namespace FineUI.Core.Examples.MVC.Areas.Grid.Controllers
             }
             sb.Append("</table>");
 
-            return File(Encoding.UTF8.GetBytes(sb.ToString()), "application/vnd.ms-excel", "myexcel.xls");
+            return HtmlTableDownload.Create(sb.ToString());
         }
 
         #region 多表头处理
