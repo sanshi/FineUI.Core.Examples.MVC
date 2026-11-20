@@ -7,7 +7,7 @@
     int pageIndex = 0;
     string[] columnIds = new[] { "OrderNo", "CustomerName", "Amount", "CreatedAt" };
     ViewBag.Title = "两种引擎对照";
-    ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/EngineComparisonController.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/EngineComparisonController.cs;~/Code/ExcelExampleData.cs";
     var f = Html.F();
 }
 
@@ -42,25 +42,23 @@
         @(f.Button().ID("btnExportMini").Text("使用 MiniExcel 导出").ClickHandler("onExportMiniExcel").CssClass("marginr"))
         @(f.Button().ID("btnExportClosed").Text("使用 ClosedXML 导出").ClickHandler("onExportClosedXml"))
     </form>
-    <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
-    <script src="~/res/js/excel-export-demo.js"></script>
     <script>
         function onExportMiniExcel(event) {
-            return downloadOrders('miniexcel');
+            downloadOrders('miniexcel');
         }
 
         function onExportClosedXml(event) {
-            return downloadOrders('closedxml');
+            downloadOrders('closedxml');
         }
 
         function downloadOrders(engine) {
             const form = document.getElementById('frmExcelExport');
             form.elements.namedItem('Engine').value = engine;
             // 表单提交到本页 EngineComparisonController.Download。
-            return postExcelDownload(form.action, new FormData(form));
+            form.submit();
         }
     </script>
 }

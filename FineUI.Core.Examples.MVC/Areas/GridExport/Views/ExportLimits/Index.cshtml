@@ -25,7 +25,7 @@
 
     <form id="frmExcelExport"
           asp-area="GridExport" asp-controller="ExportLimits" asp-action="Download"
-          method="post">
+          method="post" target="ifrExcelExport">
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@customer" />
         <input type="hidden" name="Sort" value="@sort" />
@@ -41,32 +41,40 @@
         @(f.Button().ID("btnLimitBytes").Text("测试文件大小上限").ClickHandler("onExportByteLimit").CssClass("marginr"))
         @(f.Button().ID("btnExport").Text("导出 Excel").ClickHandler("onExportCurrent"))
     </form>
+    <iframe id="ifrExcelExport" name="ifrExcelExport" title="导出响应" hidden></iframe>
     <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
     <script src="~/res/js/excel-export-demo.js"></script>
     <script>
+        const exportFrame = document.getElementById('ifrExcelExport');
+
         function onExportCurrent(event) {
-            return downloadOrders();
+            downloadOrders('');
         }
 
         function onExportRowLimit(event) {
-            return downloadOrders('rows');
+            downloadOrders('rows');
         }
 
         function onExportByteLimit(event) {
-            return downloadOrders('bytes');
+            downloadOrders('bytes');
         }
 
-        function downloadOrders(variant = '') {
+        function downloadOrders(variant) {
             const form = document.getElementById('frmExcelExport');
-            const data = new FormData(form);
-            if (variant !== undefined) {
-                data.set('Variant', variant);
-            }
-            return postExcelDownload(form.action, data);
+            form.elements.namedItem('Variant').value = variant;
+            document.getElementById('labExportResult').textContent = '';
+            form.submit();
         }
+
+        exportFrame.addEventListener('load', function () {
+            const message = excelDownloadProblem(exportFrame);
+            if (message) {
+                document.getElementById('labExportResult').textContent = message;
+            }
+        });
     </script>
 }
 

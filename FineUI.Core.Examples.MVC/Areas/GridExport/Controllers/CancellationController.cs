@@ -5,6 +5,7 @@ using System.Threading;
 using System;
 using ExcelExportExamples;
 using FineUI.Core.Exporting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using static ExcelExportExamples.ExcelExampleData;
 
@@ -19,7 +20,7 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
 
         [HttpPost("Download")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Download([FromForm] DemoRequest request)
+        public async Task<IActionResult> Download([FromForm] DemoRequest request, [FromForm] Guid downloadId)
         {
             if (request.Validate(ModelState, "current") is { } error)
             {
@@ -46,7 +47,20 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
                 Engine = ExcelEngine.MiniExcel,
                 FileName = "订单-MiniExcel.xlsx"
             };
-            return await ExcelExporter.ExportAsync(rows, plan, options, HttpContext.RequestAborted);
+            var result = await ExcelExporter.ExportAsync(rows, plan, options, HttpContext.RequestAborted);
+            if (result is FileStreamResult && downloadId != Guid.Empty)
+            {
+                // 附件由浏览器保存。文件生成后通知本次提交对应的页面恢复按钮。
+                Response.Cookies.Append($"fineui-excel-{downloadId:N}", "1", new CookieOptions
+                {
+                    MaxAge = TimeSpan.FromMinutes(1),
+                    Path = "/",
+                    SameSite = SameSiteMode.Lax,
+                    Secure = Request.IsHttps,
+                });
+            }
+
+            return result;
         }
 
         private static IEnumerable<DemoOrder> ReadOrders(string customer, string sort) =>

@@ -7,7 +7,7 @@
     int pageIndex = 0;
     string[] columnIds = new[] { "OrderNo", "CustomerName", "Amount", "CreatedAt" };
     ViewBag.Title = "允许导出的列";
-    ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/ColumnPermissionsController.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/ColumnPermissionsController.cs;~/Code/ExcelExampleData.cs";
     var f = Html.F();
 }
 
@@ -40,15 +40,13 @@
 
         @(f.Button().ID("btnExport").Text("导出 Excel").ClickHandler("onExportCurrent"))
     </form>
-    <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
-    <script src="~/res/js/excel-export-demo.js"></script>
     <script>
         function onExportCurrent(event) {
             const form = document.getElementById('frmExcelExport');
-            return postExcelDownload(form.action, new FormData(form));
+            form.submit();
         }
     </script>
 }

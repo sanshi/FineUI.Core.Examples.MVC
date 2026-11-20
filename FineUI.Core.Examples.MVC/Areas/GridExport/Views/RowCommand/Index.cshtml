@@ -7,7 +7,7 @@
     int pageIndex = 0;
     string[] columnIds = new[] { "OrderNo", "CustomerName", "Amount" };
     ViewBag.Title = "行命令导出单条记录";
-    ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/RowCommandController.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/RowCommandController.cs;~/Code/ExcelExampleData.cs";
     var f = Html.F();
 }
 
@@ -40,17 +40,14 @@
             <input type="hidden" name="ColumnIds" value="@columnId" />
         }
     </form>
-    <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
-    <script src="~/res/js/excel-export-demo.js"></script>
     <script>
         function downloadRow(rowId) {
             const form = document.getElementById('frmExcelExport');
-            const data = new FormData(form);
-            data.set('RowId', rowId);
-            return postExcelDownload(form.action, data);
+            form.elements.namedItem('RowId').value = rowId;
+            form.submit();
         }
 
         function onExcelRowCommand(event, rowId, rowIndex, columnId, commandName) {
