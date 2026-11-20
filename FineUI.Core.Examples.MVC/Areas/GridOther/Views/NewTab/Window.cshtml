@@ -1,8 +1,14 @@
-﻿@{
+@{
     ViewBag.Title = "GridOther/NewTab/Window";
     var F = Html.F();
 }
 
+
+@section head {
+
+    @* 第三方插件需要完整 jQuery，在 FineUI 运行时之前加载，保证控件元素也使用同一份库。 *@
+    <script src="~/res/third-party/jquery/jquery.min.js"></script>
+}
 
 @section body {
 
@@ -58,9 +64,8 @@
 
 
     <script type="text/javascript">
-
-        function onCloseTabClick(event) {
-            parent.removeActiveTab();
-        }
-    </script>
+function onCloseTabClick(event) {
+    parent.removeActiveTab();
+}
+</script>
 }
