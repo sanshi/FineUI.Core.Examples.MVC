@@ -19,7 +19,6 @@ namespace FineUI.Core.Examples.MVC.Areas.GridOther.Controllers
         }
 
         // GET: GridOther/NewTabHideRefresh/Window
-        [FineUI.Core.Examples.MVC.Controllers.ThirdPartyEditor]
         public IActionResult Window()
         {
             return View();

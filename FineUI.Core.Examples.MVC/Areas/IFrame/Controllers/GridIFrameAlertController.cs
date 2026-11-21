@@ -18,7 +18,6 @@ namespace FineUI.Core.Examples.MVC.Areas.IFrame.Controllers
         }
 
         // GET: IFrame/GridIFrameAlert/IFrameWindow
-        [FineUI.Core.Examples.MVC.Controllers.ThirdPartyEditor]
         public IActionResult IFrameWindow()
         {
             return View();
@@ -59,7 +58,6 @@ namespace FineUI.Core.Examples.MVC.Areas.IFrame.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [FineUI.Core.Examples.MVC.Controllers.ThirdPartyEditor]
         public IActionResult btnUpdateParentGrid_Click()
         {
             // 1. 这里放置保存窗体中数据的逻辑

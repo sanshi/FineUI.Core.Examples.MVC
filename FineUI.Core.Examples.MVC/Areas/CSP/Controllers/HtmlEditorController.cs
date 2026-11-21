@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace FineUI.Core.Examples.MVC.Areas.CSP.Controllers
 {
     [Area("CSP")]
-    public class HtmlEditorController : FineUI.Core.Examples.MVC.Controllers.BaseThirdPartyEditorController
+    public class HtmlEditorController : FineUI.Core.Examples.MVC.Controllers.BaseController
     {
         // GET: CSP/HtmlEditor
         public IActionResult Index()

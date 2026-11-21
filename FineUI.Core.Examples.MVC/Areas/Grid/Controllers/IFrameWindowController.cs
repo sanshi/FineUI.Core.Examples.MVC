@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace FineUI.Core.Examples.MVC.Areas.Grid.Controllers
 {
     [Area("Grid")]
-    public class IFrameWindowController : FineUI.Core.Examples.MVC.Controllers.BaseThirdPartyEditorController
+    public class IFrameWindowController : FineUI.Core.Examples.MVC.Controllers.BaseController
     {
         // GET: Grid/IFrameWindow
         public IActionResult Index()

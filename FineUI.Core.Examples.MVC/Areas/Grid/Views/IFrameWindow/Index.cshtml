@@ -3,12 +3,6 @@
     var F = Html.F();
 }
 
-@section head {
-
-    @* 第三方插件需要完整 jQuery，在 FineUI 运行时之前加载，保证控件元素也使用同一份库。 *@
-    <script src="~/res/third-party/jquery/jquery.min.js"></script>
-}
-
 @section body {
 
     @(F.Form().BodyPadding(10).AutoScroll(true).ShowHeader(false).ShowBorder(false).CssClass("f-widget-content").ID("SimpleForm1").IsViewPort(true)
@@ -43,7 +37,7 @@
             F.FormRow()
                 .Items(
                     F.HtmlEditor().Height(200).Label("详细描述")
-                        .BasePath(Url.Content("~/res/third-party/umeditor/")).Editor(Editor.UMEditor).ID("HtmlEditor1")
+                        .ID("HtmlEditor1")
                 )
         )
     )
