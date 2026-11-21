@@ -1,20 +1,37 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FineUI.Core.Examples.MVC.Areas.Block.Controllers
 {
-	[Area("Block")]
+    [Area("Block")]
     public class FormController : FineUI.Core.Examples.MVC.Controllers.BaseController
     {
-        // GET: Block/Form
         public IActionResult Index()
         {
             return View();
         }
 
-        
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult btnSubmitForm1_Click()
+        {
+            ShowNotify("表单 1 验证并提交成功！");
+            return UIHelper.Result();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult btnSubmitForm2_Click()
+        {
+            ShowNotify("表单 2 验证并提交成功！");
+            return UIHelper.Result();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult btnSubmitForm3_Click()
+        {
+            ShowNotify("表单 3 验证并提交成功！");
+            return UIHelper.Result();
+        }
     }
 }
