@@ -8,7 +8,7 @@
 }
 
 @section head {
-<link href="~/res/css/layout-preview.css" rel="stylesheet" />
+    <link href="~/res/css/layout-preview.css" rel="stylesheet" />
 
     <style>
         .myautocolumnform .f-panel-body .f-field {
@@ -19,14 +19,14 @@
 }
 
 @section body {
-<div class="layout-preview" data-layout-preview data-layout-targets="PanelExample1">
-<div class="layout-preview-tools">
-    <button type="button" class="marginr" data-layout-width="1100">宽容器</button>
-    <button type="button" class="marginr" data-layout-width="800">中容器</button>
-    <button type="button" class="marginr" data-layout-width="350">窄容器</button>
-    <button type="button" data-layout-width="fit">恢复自适应</button>
-    <output data-layout-width-result aria-live="polite"></output>
-</div>
+    <div class="layout-preview" data-layout-preview data-layout-targets="PanelExample1">
+        <div class="layout-preview-tools">
+            <button type="button" class="marginr" data-layout-width="1100">宽容器</button>
+            <button type="button" class="marginr" data-layout-width="800">中容器</button>
+            <button type="button" class="marginr" data-layout-width="350">窄容器</button>
+            <button type="button" data-layout-width="fit">恢复自适应</button>
+            <output data-layout-width-result aria-live="polite"></output>
+        </div>
 
     @(F.Panel().ID("PanelExample1").IsFluid(true).Layout(LayoutType.AutoColumn).AutoColumnConfigMinColumnWidth(480).AutoColumnConfigMaxColumns(2).AutoColumnConfigSpace(20).ShowBorder(false).ShowHeader(false)
         .Items(
@@ -106,7 +106,7 @@
 
 
 
-</div>
+    </div>
 }
 
 @section script {
@@ -114,19 +114,26 @@
 }
 
 @section exampleDescription {
-<section aria-label="页面描述">
-<p>演示用多层 AutoColumn 保留左侧上下两个表单、右侧一个表单的组合结构，各层独立按自己的正文宽度分列。</p>
-<h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>缩放容器与分别验证</h3>
-<p>点击宽容器、中容器、窄容器或恢复自适应，直接调整表单组合的可用宽度；上方显示实际正文宽度，已填写的内容保持不变，调整过程不回发。</p>
-<ul>
-<li>在<strong class="example-control-reference" data-example-control="PanelExample1" title="表单组合预览">表单组合预览</strong>填写文本后使用宽度按钮调整容器。<br />结果：外层正文达到 980px 时左右两列，不足 980px 时依次显示表单 1、表单 2、表单 3；各表单内部还要扣除内边距再按 220px 最小列宽分列，外层单列时内部仍可能有两列。输入值保留。</li>
-<li>点击任一验证此表单按钮，只验证对应面板的字段；必填项不完整时显示错误，其它表单不参与验证。验证通过后回发，后台显示对应表单的验证通过提示。本页未保存业务数据。</li>
-</ul>
-<h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
-<ul class="example-description-properties">
-<li><code>Layout</code>（<strong class="example-control-reference" data-example-control="PanelExample1" title="表单组合预览">表单组合预览</strong>）：各层初始为 <code>AutoColumn</code>，保留嵌套分区，未使用 FormRow。</li>
-<li><code>AutoColumnConfigMinColumnWidth</code>（<strong class="example-control-reference" data-example-control="PanelExample1" title="表单组合预览">表单组合预览</strong>、<strong class="example-control-reference" data-example-control="Panel1" title="表单 1">表单 1</strong>）：外层初始为 <code>480</code>，三个表单内部初始为 <code>220</code>；最多两列，左列容器单独限制最多一列。</li>
-<li><code>AutoColumnSpanAll</code>（<strong class="example-control-reference" data-example-control="Panel3" title="表单 3">表单 3</strong>的审批人、数量、描述和按钮区域）：初始为 <code>true</code>，始终另起一行并占全部列；普通字段不逐项配置跨度。</li>
-</ul>
-</section>
+    <section aria-label="页面描述">
+        <p>演示用多层 AutoColumn 保留左侧上下两个表单、右侧一个表单的组合结构，各层独立按自己的正文宽度分列。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>缩放容器与分别验证</h3>
+        <p>点击宽容器、中容器、窄容器或恢复自适应，直接调整表单组合的可用宽度；上方显示实际正文宽度，已填写的内容保持不变，调整过程不回发。</p>
+        <ul>
+            <li>在<strong class="example-control-reference" data-example-control="PanelExample1" title="表单组合预览">表单组合预览</strong>填写文本后使用宽度按钮调整容器。<br />结果：外层正文达到
+                980px 时左右两列，不足 980px 时依次显示表单 1、表单 2、表单 3；各表单内部还要扣除内边距再按 220px 最小列宽分列，外层单列时内部仍可能有两列。输入值保留。</li>
+            <li>点击任一验证此表单按钮，只验证对应面板的字段；必填项不完整时显示错误，其它表单不参与验证。验证通过后回发，后台显示对应表单的验证通过提示。本页未保存业务数据。</li>
+        </ul>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>Layout</code>（<strong class="example-control-reference" data-example-control="PanelExample1" title="表单组合预览">表单组合预览</strong>）：各层初始为
+                <code>AutoColumn</code>，保留嵌套分区，未使用 FormRow。
+            </li>
+            <li><code>AutoColumnConfigMinColumnWidth</code>（<strong class="example-control-reference" data-example-control="PanelExample1"
+                    title="表单组合预览">表单组合预览</strong>、<strong class="example-control-reference" data-example-control="Panel1" title="表单 1">表单 1</strong>）：外层初始为
+                <code>480</code>，三个表单内部初始为 <code>220</code>；最多两列，左列容器单独限制最多一列。
+            </li>
+            <li><code>AutoColumnSpanAll</code>（<strong class="example-control-reference" data-example-control="Panel3" title="表单 3">表单
+                    3</strong>的审批人、数量、描述和按钮区域）：初始为 <code>true</code>，始终另起一行并占全部列；普通字段不逐项配置跨度。</li>
+        </ul>
+    </section>
 }

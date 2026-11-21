@@ -25,9 +25,7 @@
         )
         .DataSource(Model))
 
-    <form id="frmExcelExport"
-          asp-area="GridExport" asp-controller="RowCommand" asp-action="Download"
-          method="post">
+    <form id="frmExcelExport" asp-area="GridExport" asp-controller="RowCommand" asp-action="Download" method="post">
         <input type="hidden" name="Scope" value="row" />
         <input type="hidden" name="Customer" value="@customer" />
         <input type="hidden" name="Sort" value="@sort" />

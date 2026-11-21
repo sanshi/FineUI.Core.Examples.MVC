@@ -30,9 +30,7 @@
             new CheckItem { Text = "客户名称", Value = "CustomerName", Selected = true },
             new CheckItem { Text = "订单金额", Value = "Amount", Selected = true },
             new CheckItem { Text = "下单日期", Value = "CreatedAt", Selected = true }))
-    <form id="frmExcelExport"
-          asp-area="GridExport" asp-controller="SelectColumns" asp-action="Download"
-          method="post">
+    <form id="frmExcelExport" asp-area="GridExport" asp-controller="SelectColumns" asp-action="Download" method="post">
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@customer" />
         <input type="hidden" name="Sort" value="@sort" />
@@ -89,7 +87,9 @@
     <section aria-label="页面描述">
         <p>本次列选择只改变文件内容。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>单独选择导出列</h3>
-        <p>打开<strong class="example-control-reference" data-example-control="btnChooseColumns" title="选择导出列">选择导出列</strong>并取消客户名称。<br />结果：点击<strong class="example-control-reference" data-example-control="btnExportCurrent" title="导出当前页">导出当前页</strong>和<strong class="example-control-reference" data-example-control="btnExportAll" title="导出全部结果">导出全部结果</strong>后，两份文件均排除此列，表格仍显示它。</p>
+        <p>打开<strong class="example-control-reference" data-example-control="btnChooseColumns" title="选择导出列">选择导出列</strong>并取消客户名称。<br />结果：点击<strong
+                class="example-control-reference" data-example-control="btnExportCurrent" title="导出当前页">导出当前页</strong>和<strong class="example-control-reference"
+                data-example-control="btnExportAll" title="导出全部结果">导出全部结果</strong>后，两份文件均排除此列，表格仍显示它。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>ColumnIds</code>（<strong>下载请求</strong>）：按当前表格顺序提交选中的列键。</li>

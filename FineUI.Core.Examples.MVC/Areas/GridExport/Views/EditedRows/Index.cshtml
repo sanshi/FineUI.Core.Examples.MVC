@@ -23,9 +23,7 @@
         .DataSource(Model))
     <br />
 
-    <form id="frmExcelExport"
-          asp-area="GridExport" asp-controller="EditedRows" asp-action="Download"
-          method="post">
+    <form id="frmExcelExport" asp-area="GridExport" asp-controller="EditedRows" asp-action="Download" method="post">
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@customer" />
         <input type="hidden" name="Sort" value="@sort" />
@@ -68,7 +66,8 @@
     <section aria-label="页面描述">
         <p>将表格编辑器的草稿写入当前页文件。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>导出表格编辑结果</h3>
-        <p>单击前两行的订单金额并修改。<br />结果：点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>，相应的两个单元格采用编辑值。</p>
+        <p>单击前两行的订单金额并修改。<br />结果：点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>，相应的两个单元格采用编辑值。
+        </p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>getModifiedData</code>（<strong>表格</strong>）：读取已结束编辑的单元格变更。</li>
