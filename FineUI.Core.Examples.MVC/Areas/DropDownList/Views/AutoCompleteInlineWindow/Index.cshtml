@@ -1,0 +1,66 @@
+@{
+    ViewBag.Title = "DropDownList/AutoCompleteInlineWindow";
+    var F = Html.F();
+}
+
+@section body {
+
+    @(F.Window().ID("SimpleForm1").Width(500).Layout(LayoutType.Fit).BodyPadding(10).Title("简单表单")
+        .Items(
+            F.SimpleForm().ShowBorder(false).ShowHeader(false)
+                .Items(
+                    F.DropDownList().ID("ddlLanguage").Label("编程语言").EnableEdit(true).ForceSelection(false).AutoSelectFirstItem(false).EmptyText("输入字母 a 试试")
+                .Items(
+                    F.ListItem().Text("ActionScript").Value("ActionScript"),
+                    F.ListItem().Text("AppleScript").Value("AppleScript"),
+                    F.ListItem().Text("Asp").Value("Asp"),
+                    F.ListItem().Text("BASIC").Value("BASIC"),
+                    F.ListItem().Text("C").Value("C"),
+                    F.ListItem().Text("C++").Value("C++"),
+                    F.ListItem().Text("Clojure").Value("Clojure"),
+                    F.ListItem().Text("COBOL").Value("COBOL"),
+                    F.ListItem().Text("ColdFusion").Value("ColdFusion"),
+                    F.ListItem().Text("Erlang").Value("Erlang"),
+                    F.ListItem().Text("Fortran").Value("Fortran"),
+                    F.ListItem().Text("Groovy").Value("Groovy"),
+                    F.ListItem().Text("Haskell").Value("Haskell"),
+                    F.ListItem().Text("Java").Value("Java"),
+                    F.ListItem().Text("JavaScript").Value("JavaScript"),
+                    F.ListItem().Text("Lisp").Value("Lisp"),
+                    F.ListItem().Text("Perl").Value("Perl"),
+                    F.ListItem().Text("PHP").Value("PHP"),
+                    F.ListItem().Text("Python").Value("Python"),
+                    F.ListItem().Text("Ruby").Value("Ruby"),
+                    F.ListItem().Text("Scala").Value("Scala"),
+                    F.ListItem().Text("Scheme").Value("Scheme")
+                ),
+                    F.Button().Text("获取输入值").ID("Button1").OnClick(Url.Action("Button1_Click"), "SimpleForm1"),
+                    F.Label().ID("labResult").EncodeText(false)
+                )
+        )
+    )
+
+
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>在窗体中选择编程语言，或手写一个名称并读取它。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>输入并选择语言</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="ddlLanguage" title="编程语言">编程语言</strong>输入 <code>ja</code>，从候选中选择
+                <code>Java</code>。<br />结果：输入框显示 Java。
+            </li>
+            <li>改填 <code>自定义语言</code>，点击<strong class="example-control-reference" data-example-control="Button1" title="获取输入值">获取输入值</strong>，后台读取并显示手写文字。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>EnableEdit</code>（<strong class="example-control-reference" data-example-control="ddlLanguage" title="编程语言">编程语言</strong>）：初始为
+                <code>true</code>，输入时从本地候选中筛选。
+            </li>
+            <li><code>ForceSelection</code>（<strong class="example-control-reference" data-example-control="ddlLanguage" title="编程语言">编程语言</strong>）：初始为
+                <code>false</code>，允许保留列表外的文字。
+            </li>
+        </ul>
+    </section>
+}
