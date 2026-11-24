@@ -48,9 +48,9 @@
 
         function doCustomPost(rowData) {
             // 自定义POST请求
-            var myform = $('#myform');
-            myform.find('[name=content]').val(F.toJSON(rowData));
-            myform[0].submit();
+            var myform = document.getElementById('myform');
+            myform.querySelectorAll('[name=content]').forEach(element => element.value = F.toJSON(rowData));
+            myform.submit();
         }
 
         function onGrid1RowDblclick(event, rowId) {
@@ -63,9 +63,9 @@
             var grid1 = F.ui.Grid1;
             grid1.el.on('click', 'a.action-btn', function (event) {
                 event.preventDefault();
-                var cnode = $(this);
+                var cnode = this;
 
-                var rowData = grid1.getRowData(cnode.closest('.f-grid-row'));
+                var rowData = grid1.getRowData(cnode?.closest('.f-grid-row'));
 
                 doCustomPost(rowData);
 

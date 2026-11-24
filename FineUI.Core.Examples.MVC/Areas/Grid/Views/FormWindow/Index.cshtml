@@ -79,8 +79,15 @@
         // 表格列 - 编辑图标（删除图标用共享的 renderDeleteAction，两个渲染函数产出的链接都带 action-btn 类，
         // 由页面底部的委托点击统一处理）
         function renderEditAction(value, params) {
-            return $('<a>').addClass('action-btn edit').attr('href', '#')
-                .append($('<img>').addClass('f-grid-cell-icon').attr('src', F.resolveUrl('/res/icon/pencil.png')).attr('alt', 'Edit'));
+            const link = document.createElement('a');
+            link.className = 'action-btn edit';
+            link.href = '#';
+            const image = document.createElement('img');
+            image.className = 'f-grid-cell-icon';
+            image.src = F.resolveUrl('/res/icon/pencil.png');
+            image.alt = 'Edit';
+            link.append(image);
+            return link;
         }
 
 
@@ -181,10 +188,10 @@
                 // 删除链接是按钮型占位地址，先取消默认导航，避免改写页面 hash。
                 event.preventDefault();
 
-                var cnode = $(this);
-                var rowData = grid1.getRowData(cnode.closest('.f-grid-row'));
+                var cnode = this;
+                var rowData = grid1.getRowData(cnode?.closest('.f-grid-row'));
 
-                if (cnode.hasClass('edit')) {
+                if (cnode?.classList.contains('edit')) {
                     // 点击了行编辑图标
                     showEditWindow(rowData.id);
                 } else {

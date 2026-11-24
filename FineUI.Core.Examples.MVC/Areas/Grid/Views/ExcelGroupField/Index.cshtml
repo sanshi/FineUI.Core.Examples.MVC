@@ -73,9 +73,9 @@
 
         function onButton1Click(event) {
             // 自定义POST请求
-            var myform = $('#myform');
-            myform.find('[name=content]').val(F.toJSON(getColumns()));
-            myform[0].submit();
+            var myform = document.getElementById('myform');
+            myform.querySelectorAll('[name=content]').forEach(element => element.value = F.toJSON(getColumns()));
+            myform.submit();
         }
 
     </script>
