@@ -5,7 +5,7 @@
 
 @section body {
 
-    @(F.SimpleForm().IsFluid(true).ID("SimpleForm1").LabelWidth(60).BodyPadding(10).Title("简单表单")
+    @(F.SimpleForm().IsFluid(true).ID("SimpleForm1").BodyPadding(10).Title("简单表单")
         .Items(
             F.DropDownList().ID("ddlLanguage").Label("编程语言").EnableEdit(true).ForceSelection(false).AutoSelectFirstItem(false).EnableMultiSelect(true).MultiSelectMode(MultiSelectMode.Tags).EmptyText("输入字母 a 试试，可以输入多个值")
                 .Items(

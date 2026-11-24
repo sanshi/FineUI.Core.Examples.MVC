@@ -5,7 +5,7 @@
 
 @section body {
 
-    @(F.SimpleForm().IsFluid(true).ID("SimpleForm1").LabelWidth(60).BodyPadding(10).Title("简单表单")
+    @(F.SimpleForm().IsFluid(true).ID("SimpleForm1").BodyPadding(10).Title("简单表单")
         .Items(
             F.DropDownList().ID("ddlProject").Label("标题").EnableEdit(true).ForceSelection(false).AutoSelectFirstItem(false).EmptyText("输入字母 j 试试"),
             F.TextBox().ID("TextBox2").Label("值"),
