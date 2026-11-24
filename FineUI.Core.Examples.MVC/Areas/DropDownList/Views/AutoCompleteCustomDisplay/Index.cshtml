@@ -7,7 +7,8 @@
 
     @(F.SimpleForm().IsFluid(true).ID("SimpleForm1").BodyPadding(10).Title("简单表单")
         .Items(
-            F.DropDownList().ID("ddlProject").Label("标题").EnableEdit(true).ForceSelection(false).AutoSelectFirstItem(false).EmptyText("输入字母 j 试试"),
+            F.DropDownList().ID("ddlProject").Label("标题").EnableEdit(true).ForceSelection(false).AutoSelectFirstItem(false).EmptyText("输入字母 j 试试")
+                .Listener("select", "onProjectSelect"),
             F.TextBox().ID("TextBox2").Label("值"),
             F.TextBox().ID("TextBox3").Label("描述")
         )
@@ -18,6 +19,12 @@
 
 @section script {
     <script>
+        function onProjectSelect(event, value) {
+            const selected = this.data.find(item => item.value === value);
+            F.ui.TextBox2.setValue(selected.value);
+            F.ui.TextBox3.setValue(selected.attrs['data-description']);
+        }
+
         F.ready(function () {
             const field = F.ui.ddlProject;
             const projects = [
@@ -32,11 +39,6 @@
                 display: '<strong>' + F.htmlEncode(project.text) + '</strong><br>' + F.htmlEncode(project.description),
                 attrs: { 'data-description': project.description }
             })));
-            field.on('select', function (event, value) {
-                const selected = field.data.find(item => item.value === value);
-                F.ui.TextBox2.setValue(selected.value);
-                F.ui.TextBox3.setValue(selected.attrs['data-description']);
-            });
         });
     </script>
 }
