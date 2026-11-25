@@ -11,6 +11,7 @@
             F.DropDownBox().ID("DropDownBox1").EnableMultiSelect(true).Values("luohe").Text("漯河市").CustomData(true)
                 .PopPanel(
                     F.Tree().ID("Tree1").ShowHeader(false).EnableCheckBox(true).Hidden(true).CascadeCheck(true)
+                        .Listener("nodecheck", "onTreeNodeCheck")
                         .Nodes(
                             F.TreeNode().Text("中国").NodeID("china").Expanded(true)
                                 .Nodes(
@@ -91,16 +92,10 @@ function syncToDropDownBox() {
     F.ui.DropDownBox1.setValue(values, texts);
 }
 
-F.ready(function () {
-
-    F.ui.Tree1.on('nodecheck', function (event, nodeId, checked) {
-        // 加个延迟，等待复选框的级联选择完成
-        window.setTimeout(function () {
-            syncToDropDownBox();
-        });
-    });
-
-});
+function onTreeNodeCheck(event) {
+    // 等父子节点完成级联勾选后，再把全部选中项回填到下拉框。
+    window.setTimeout(syncToDropDownBox);
+}
 </script>
 
 }

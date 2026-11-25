@@ -11,6 +11,7 @@
             F.DropDownBox().ID("DropDownBox1").EnableMultiSelect(true).Values("henan,anhui").Text("河南省,安徽省").CustomData(true)
                 .PopPanel(
                     F.Tree().ID("Tree1").ShowHeader(false).EnableCheckBox(true).Hidden(true)
+                        .Listener("nodecheck", "onTreeNodeCheck")
                         .Nodes(
                             F.TreeNode().Text("中国").NodeID("china").Expanded(true)
                                 .Nodes(
@@ -74,23 +75,12 @@ function onPopPanelShow(event) {
 
 }
 
-F.ready(function () {
-
-    var tree1 = F.ui.Tree1;
-    tree1.on('nodecheck', function (event, nodeId, checked) {
-
-        var values = [],
-            texts = [];
-        var checkedNodes = tree1.getCheckedNodes(true);
-        (checkedNodes || []).forEach(function (node, index) {
-            values.push(node.id);
-            texts.push(node.text);
-        });
-
-        F.ui.DropDownBox1.setValue(values, texts);
-    });
-
-});
+function onTreeNodeCheck(event) {
+    const checkedNodes = this.getCheckedNodes(true);
+    const values = checkedNodes.map(node => node.id);
+    const texts = checkedNodes.map(node => node.text);
+    F.ui.DropDownBox1.setValue(values, texts);
+}
 </script>
 
 }
