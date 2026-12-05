@@ -7,8 +7,8 @@
     int pageIndex = int.TryParse(Context.Request.Query["pageIndex"], out int requestedPage) && requestedPage is >= 0 and <= 2
         ? requestedPage : 0;
     string[] columnIds = new[] { "OrderNo", "CustomerName", "Amount", "CreatedAt" };
-    ViewBag.Title = "当前页与全部结果";
-    ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/CurrentPageAndAllController.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
+    ViewBag.Title = "导出当前页或全部结果";
+    ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/ExportScopeController.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
     var f = Html.F();
 }
 
@@ -19,7 +19,7 @@
         @(f.Button().ID("btnPage2").Text("第 2 页").ClickHandler("onExcelSecondPage").CssClass("marginr"))
         @(f.Button().ID("btnPage3").Text("第 3 页").ClickHandler("onExcelThirdPage"))
     </div>
-    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
+    @(f.Grid().ID("Grid1").Title("导出当前页或全部结果").ShowHeader(true).ShowBorder(true)
         .DataIDField("Id")
         .Columns(
             f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExampleData.Title("OrderNo")).Width(148),
@@ -30,7 +30,7 @@
         .DataSource(Model))
     <br />
 
-    <form id="frmExcelExport" asp-area="GridExport" asp-controller="CurrentPageAndAll" asp-action="Download" method="post">
+    <form id="frmExcelExport" asp-area="GridExport" asp-controller="ExportScope" asp-action="Download" method="post">
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@customer" />
         <input type="hidden" name="Sort" value="@sort" />

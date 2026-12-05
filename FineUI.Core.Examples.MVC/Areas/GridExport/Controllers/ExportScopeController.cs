@@ -9,17 +9,17 @@ using static ExcelExportExamples.ExcelExampleData;
 namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
 {
     [Area("GridExport")]
-    [Route("GridExport/RowDoubleClick")]
-    public sealed class RowDoubleClickController : FineUI.Core.Examples.MVC.Controllers.BaseController
+    [Route("GridExport/ExportScope")]
+    public sealed class ExportScopeController : FineUI.Core.Examples.MVC.Controllers.BaseController
     {
         [HttpGet]
-        public IActionResult Index() => View(PageRows(ReadOrders("C001", "id"), 0).ToArray());
+        public IActionResult Index() => View(PageRows(ReadOrders("C001", "id"), ReadPageIndex(Request)).ToArray());
 
         [HttpPost("Download")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Download([FromForm] DemoRequest request)
         {
-            if (request.Validate(ModelState, "row") is { } error)
+            if (request.Validate(ModelState, "current", "all") is { } error)
             {
                 return error;
             }
@@ -36,13 +36,12 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
                 return DemoRequest.Error(message);
             }
 
-            // 用提交的行 ID 在当前客户的记录中查找，其他客户的行不会被导出。
-            DemoOrder row = ReadOrders(request.Customer, request.Sort).SingleOrDefault(row => row.Id == request.RowId);
-            if (row == null)
+            // 两个按钮共用查询和列规则，只有“导出当前页”会截取本页记录。
+            var rows = ReadOrders(request.Customer, request.Sort);
+            if (request.Scope == "current")
             {
-                return NotFound();
+                rows = PageRows(rows, request.PageIndex);
             }
-            var rows = new[] { row };
 
             var options = new ExcelExportOptions
             {
@@ -53,6 +52,6 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
         }
 
         private static IEnumerable<DemoOrder> ReadOrders(string customer, string sort) =>
-            OrderRows(customer, sort);
+            OrderRows(customer, sort, FullOrderCount(customer));
     }
 }

@@ -6,8 +6,8 @@
     string variant = "";
     int pageIndex = 0;
     string[] columnIds = new[] { "OrderNo", "CustomerName", "Amount", "Status" };
-    ViewBag.Title = "查询与排序一致";
-    ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/QueryAndSortController.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
+    ViewBag.Title = "按当前查询条件导出";
+    ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/QueryStateController.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
     var f = Html.F();
 }
 
@@ -19,7 +19,7 @@
         .SelectedValue(customer))
     @(f.Button().ID("btnSearch").Text("查询").ClickHandler("onSearchExcelCustomer"))
     <br />
-    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
+    @(f.Grid().ID("Grid1").Title("按当前查询条件导出").ShowHeader(true).ShowBorder(true)
         .DataIDField("Id")
         .Columns(
             f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExampleData.Title("OrderNo")).Width(148),
@@ -30,7 +30,7 @@
         .DataSource(Model))
     <br />
 
-    <form id="frmExcelExport" asp-area="GridExport" asp-controller="QueryAndSort" asp-action="Download" method="post">
+    <form id="frmExcelExport" asp-area="GridExport" asp-controller="QueryState" asp-action="Download" method="post">
         <input type="hidden" name="Scope" value="all" />
         <input type="hidden" name="Customer" value="@customer" />
         <input type="hidden" name="Sort" value="@sort" />

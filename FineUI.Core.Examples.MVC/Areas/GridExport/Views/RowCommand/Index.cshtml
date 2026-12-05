@@ -6,14 +6,14 @@
     string variant = "";
     int pageIndex = 0;
     string[] columnIds = new[] { "OrderNo", "CustomerName", "Amount" };
-    ViewBag.Title = "行命令导出单条记录";
+    ViewBag.Title = "通过行命令导出当前行";
     ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/RowCommandController.cs;~/Code/ExcelExampleData.cs";
     var f = Html.F();
 }
 
 @section body {
 
-    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
+    @(f.Grid().ID("Grid1").Title("通过行命令导出当前行").ShowHeader(true).ShowBorder(true)
         .DataIDField("Id")
             .Listener("rowcommand", "onExcelRowCommand")
         .Columns(
@@ -59,8 +59,8 @@
 @section exampleDescription {
     <section aria-label="页面描述">
         <p>通过表格行命令导出单条已授权订单。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>行命令导出单条记录</h3>
-        <p>点击<strong class="example-control-reference" data-example-control="Grid1" title="订单表格">订单表格</strong>第二行的下载命令。<br />结果：文件只包含第二条订单。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>通过行命令导出当前行</h3>
+        <p>点击<strong class="example-control-reference" data-example-control="Grid1" title="通过行命令导出当前行">通过行命令导出当前行</strong>第二行的下载命令。<br />结果：文件只包含第二条订单。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>CommandName</code>（<strong>行命令</strong>）：使用 download 识别下载动作，并提交行标识。</li>
