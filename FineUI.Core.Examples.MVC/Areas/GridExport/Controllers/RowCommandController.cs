@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using ExcelExportExamples;
@@ -13,31 +12,24 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
     public sealed class RowCommandController : FineUI.Core.Examples.MVC.Controllers.BaseController
     {
         [HttpGet]
-        public IActionResult Index() => View(PageRows(ReadOrders("C001", "id"), 0).ToArray());
+        public IActionResult Index() => View(OrderRows().ToArray());
 
         [HttpPost("Download")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Download([FromForm] DemoRequest request)
+        public async Task<IActionResult> Download([FromForm] int rowId)
         {
-            if (request.Validate(ModelState, "row") is { } error)
+            if (!ModelState.IsValid || rowId <= 0)
             {
-                return error;
+                return BadDownloadRequest("请指定要导出的行。");
             }
 
-            var profile = new ExcelProfile<DemoOrder>(new[]
-            {
+            var exportColumns = ResolveFixedColumns(
                 OrderNoColumn(),
                 CustomerColumn(),
-                AmountColumn(),
-                DateColumn()
-            });
-            if (!profile.TryResolve(request.ColumnIds, out var plan, out var message))
-            {
-                return DemoRequest.Error(message);
-            }
+                AmountColumn());
 
-            // 用提交的行 ID 在当前客户的记录中查找，其他客户的行不会被导出。
-            DemoOrder row = ReadOrders(request.Customer, request.Sort).SingleOrDefault(row => row.Id == request.RowId);
+            // 按行 ID 在本页的数据范围内查找。例如点击第二行会提交 2，下载只包含这条记录。
+            DemoOrder row = OrderRows().SingleOrDefault(row => row.Id == rowId);
             if (row == null)
             {
                 return NotFound();
@@ -49,10 +41,7 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
                 Engine = ExcelEngine.MiniExcel,
                 FileName = "订单-MiniExcel.xlsx"
             };
-            return await ExcelExporter.ExportAsync(rows, plan, options, HttpContext.RequestAborted);
+            return await ExcelExporter.ExportAsync(rows, exportColumns, options, HttpContext.RequestAborted);
         }
-
-        private static IEnumerable<DemoOrder> ReadOrders(string customer, string sort) =>
-            OrderRows(customer, sort);
     }
 }

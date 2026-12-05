@@ -1,10 +1,6 @@
 @model IEnumerable<DemoOrder>
 @using ExcelExportExamples
 @{
-    string customer = "C001";
-    string sort = "id";
-    string variant = "";
-    int pageIndex = 0;
     string[] columnIds = new[] { "OrderNo", "Chinese", "Math", "Total" };
     ViewBag.Title = "导出多级表头";
     ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/GroupHeadersController.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
@@ -29,12 +25,6 @@
     <br />
 
     <form id="frmExcelExport" asp-area="GridExport" asp-controller="GroupHeaders" asp-action="Download" method="post">
-        <input type="hidden" name="Scope" value="current" />
-        <input type="hidden" name="Customer" value="@customer" />
-        <input type="hidden" name="Sort" value="@sort" />
-        <input type="hidden" name="PageIndex" value="@pageIndex" />
-        <input type="hidden" name="Variant" value="@variant" />
-
         @foreach (var columnId in columnIds)
         {
             <input type="hidden" name="ColumnIds" value="@columnId" />

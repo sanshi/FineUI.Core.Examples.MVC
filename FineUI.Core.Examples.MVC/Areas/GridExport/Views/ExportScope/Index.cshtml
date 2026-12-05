@@ -1,12 +1,8 @@
 @model IEnumerable<DemoOrder>
 @using ExcelExportExamples
 @{
-    string customer = "C001";
-    string sort = "id";
-    string variant = "";
     int pageIndex = int.TryParse(Context.Request.Query["pageIndex"], out int requestedPage) && requestedPage is >= 0 and <= 2
         ? requestedPage : 0;
-    string[] columnIds = new[] { "OrderNo", "CustomerName", "Amount", "CreatedAt" };
     ViewBag.Title = "导出当前页或全部结果";
     ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/ExportScopeController.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
     var f = Html.F();
@@ -32,15 +28,7 @@
 
     <form id="frmExcelExport" asp-area="GridExport" asp-controller="ExportScope" asp-action="Download" method="post">
         <input type="hidden" name="Scope" value="current" />
-        <input type="hidden" name="Customer" value="@customer" />
-        <input type="hidden" name="Sort" value="@sort" />
         <input type="hidden" name="PageIndex" value="@pageIndex" />
-        <input type="hidden" name="Variant" value="@variant" />
-
-        @foreach (var columnId in columnIds)
-        {
-            <input type="hidden" name="ColumnIds" value="@columnId" />
-        }
 
         @(f.Button().ID("btnExportCurrent").Text("导出当前页").ClickHandler("onExportCurrent").CssClass("marginr"))
         @(f.Button().ID("btnExportAll").Text("导出全部结果").ClickHandler("onExportAll"))
@@ -61,6 +49,7 @@
         function downloadOrders(scope) {
             const form = document.getElementById('frmExcelExport');
             form.elements.namedItem('Scope').value = scope;
+            form.elements.namedItem('PageIndex').disabled = scope === 'all';
             form.submit();
         }
 
@@ -87,7 +76,7 @@
                 class="example-control-reference" data-example-control="btnExportAll" title="导出全部结果">导出全部结果</strong>下载 45 条，两份文件的列规则相同。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>Scope</code>（<strong>下载请求</strong>）：current 应用分页，all 保留查询条件并省略分页。</li>
+            <li><code>Scope</code>（<strong>下载请求</strong>）：设为 <code>current</code> 时提交 <code>PageIndex</code>，后台按页取数；设为 <code>all</code> 时只提交导出范围，后台返回全部结果。</li>
         </ul>
     </section>
 }

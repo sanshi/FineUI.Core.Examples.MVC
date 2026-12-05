@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using ExcelExportExamples;
@@ -13,22 +12,17 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
     public sealed class ImagesController : FineUI.Core.Examples.MVC.Controllers.BaseController
     {
         [HttpGet]
-        public IActionResult Index() => View(PageRows(ReadOrders("C001", "id"), 0).ToArray());
+        public IActionResult Index() => View(OrderRows().ToArray());
 
         [HttpPost("Download")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Download([FromForm] DemoRequest request)
+        public async Task<IActionResult> Download([FromForm] string engine, [FromForm] string[] columnIds)
         {
-            if (request.Validate(ModelState, "current") is { } error)
+            if (engine is not ("miniexcel" or "closedxml"))
             {
-                return error;
+                return BadDownloadRequest("请选择 MiniExcel 或 ClosedXML。");
             }
-
-            if (request.Engine is not ("miniexcel" or "closedxml"))
-            {
-                return DemoRequest.Error("请选择 MiniExcel 或 ClosedXML。");
-            }
-            ExcelEngine engine = request.Engine == "closedxml" ? ExcelEngine.ClosedXml : ExcelEngine.MiniExcel;
+            ExcelEngine exportEngine = engine == "closedxml" ? ExcelEngine.ClosedXml : ExcelEngine.MiniExcel;
 
             byte[] picture = System.IO.File.ReadAllBytes(ResourcePath(HttpContext, "res/images/16/1.png"));
             var profile = new ExcelProfile<DemoOrder>(new[]
@@ -36,22 +30,19 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
                 OrderNoColumn(),
                 ExcelColumn<DemoOrder>.Picture("Picture", "分组图片", row => picture)
             });
-            if (!profile.TryResolve(request.ColumnIds, out var plan, out var message))
+            if (!profile.TryResolve(columnIds, out var exportColumns, out var message))
             {
-                return DemoRequest.Error(message);
+                return BadDownloadRequest(message);
             }
 
-            var rows = PageRows(ReadOrders(request.Customer, request.Sort), request.PageIndex);
+            var rows = OrderRows();
 
             var options = new ExcelExportOptions
             {
-                Engine = engine,
-                FileName = engine == ExcelEngine.ClosedXml ? "订单-ClosedXML.xlsx" : "订单-MiniExcel.xlsx"
+                Engine = exportEngine,
+                FileName = exportEngine == ExcelEngine.ClosedXml ? "订单-ClosedXML.xlsx" : "订单-MiniExcel.xlsx"
             };
-            return await ExcelExporter.ExportAsync(rows, plan, options, HttpContext.RequestAborted);
+            return await ExcelExporter.ExportAsync(rows, exportColumns, options, HttpContext.RequestAborted);
         }
-
-        private static IEnumerable<DemoOrder> ReadOrders(string customer, string sort) =>
-            OrderRows(customer, sort);
     }
 }

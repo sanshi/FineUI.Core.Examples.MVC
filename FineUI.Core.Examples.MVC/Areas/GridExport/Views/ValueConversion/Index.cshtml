@@ -1,11 +1,6 @@
 @model IEnumerable<DemoOrder>
 @using ExcelExportExamples
 @{
-    string customer = "C001";
-    string sort = "id";
-    string variant = "";
-    int pageIndex = 0;
-    string[] columnIds = new[] { "Phone", "Status", "Approved", "ApprovalText" };
     ViewBag.Title = "自定义导出值";
     ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/ValueConversionController.cs;~/Code/ExcelExampleData.cs";
     var f = Html.F();
@@ -25,17 +20,6 @@
     <br />
 
     <form id="frmExcelExport" asp-area="GridExport" asp-controller="ValueConversion" asp-action="Download" method="post">
-        <input type="hidden" name="Scope" value="current" />
-        <input type="hidden" name="Customer" value="@customer" />
-        <input type="hidden" name="Sort" value="@sort" />
-        <input type="hidden" name="PageIndex" value="@pageIndex" />
-        <input type="hidden" name="Variant" value="@variant" />
-
-        @foreach (var columnId in columnIds)
-        {
-            <input type="hidden" name="ColumnIds" value="@columnId" />
-        }
-
         @(f.Button().ID("btnExport").Text("导出 Excel").ClickHandler("onExportCurrent"))
     </form>
 }

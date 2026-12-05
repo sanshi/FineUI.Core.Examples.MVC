@@ -1,7 +1,5 @@
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using ExcelExportExamples;
 using FineUI.Core.Exporting;
 using Microsoft.AspNetCore.Mvc;
 using static ExcelExportExamples.ExcelExampleData;
@@ -13,34 +11,32 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
     public sealed class ExportScopeController : FineUI.Core.Examples.MVC.Controllers.BaseController
     {
         [HttpGet]
-        public IActionResult Index() => View(PageRows(ReadOrders("C001", "id"), ReadPageIndex(Request)).ToArray());
+        public IActionResult Index() => View(PageRows(OrderRows(count: 45), ReadPageIndex(Request)).ToArray());
 
         [HttpPost("Download")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Download([FromForm] DemoRequest request)
+        public async Task<IActionResult> Download([FromForm] string scope, [FromForm] int? pageIndex)
         {
-            if (request.Validate(ModelState, "current", "all") is { } error)
+            if (!ModelState.IsValid || scope is not ("current" or "all"))
             {
-                return error;
+                return BadDownloadRequest("请选择导出当前页或全部结果。");
+            }
+            if (scope == "current" && (pageIndex is null or < 0 or > 2))
+            {
+                return BadDownloadRequest("导出当前页时，请指定有效的页码。");
             }
 
-            var profile = new ExcelProfile<DemoOrder>(new[]
-            {
+            var exportColumns = ResolveFixedColumns(
                 OrderNoColumn(),
                 CustomerColumn(),
                 AmountColumn(),
-                DateColumn()
-            });
-            if (!profile.TryResolve(request.ColumnIds, out var plan, out var message))
-            {
-                return DemoRequest.Error(message);
-            }
+                DateColumn());
 
             // 两个按钮共用查询和列规则，只有“导出当前页”会截取本页记录。
-            var rows = ReadOrders(request.Customer, request.Sort);
-            if (request.Scope == "current")
+            var rows = OrderRows(count: 45);
+            if (scope == "current")
             {
-                rows = PageRows(rows, request.PageIndex);
+                rows = PageRows(rows, pageIndex.Value);
             }
 
             var options = new ExcelExportOptions
@@ -48,10 +44,7 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
                 Engine = ExcelEngine.MiniExcel,
                 FileName = "订单-MiniExcel.xlsx"
             };
-            return await ExcelExporter.ExportAsync(rows, plan, options, HttpContext.RequestAborted);
+            return await ExcelExporter.ExportAsync(rows, exportColumns, options, HttpContext.RequestAborted);
         }
-
-        private static IEnumerable<DemoOrder> ReadOrders(string customer, string sort) =>
-            OrderRows(customer, sort, FullOrderCount(customer));
     }
 }

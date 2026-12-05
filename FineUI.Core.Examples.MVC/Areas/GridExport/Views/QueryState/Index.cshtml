@@ -2,10 +2,6 @@
 @using ExcelExportExamples
 @{
     string customer = Context.Request.Query["customer"] == "C002" ? "C002" : "C001";
-    string sort = "amount";
-    string variant = "";
-    int pageIndex = 0;
-    string[] columnIds = new[] { "OrderNo", "CustomerName", "Amount", "Status" };
     ViewBag.Title = "按当前查询条件导出";
     ViewBag.SourceFiles = "~/Areas/GridExport/Controllers/QueryStateController.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
     var f = Html.F();
@@ -31,16 +27,7 @@
     <br />
 
     <form id="frmExcelExport" asp-area="GridExport" asp-controller="QueryState" asp-action="Download" method="post">
-        <input type="hidden" name="Scope" value="all" />
         <input type="hidden" name="Customer" value="@customer" />
-        <input type="hidden" name="Sort" value="@sort" />
-        <input type="hidden" name="PageIndex" value="@pageIndex" />
-        <input type="hidden" name="Variant" value="@variant" />
-
-        @foreach (var columnId in columnIds)
-        {
-            <input type="hidden" name="ColumnIds" value="@columnId" />
-        }
 
         @(f.Button().ID("btnExportAll").Text("导出全部结果").ClickHandler("onExportAll"))
     </form>
@@ -69,7 +56,7 @@
             从小到大排列。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>Customer</code>、<code>Sort</code>（<strong>下载请求</strong>）：采用表格已经执行的客户和排序条件。</li>
+            <li><code>Customer</code>（<strong>下载请求</strong>）：提交上一次执行查询的客户，后台继续按金额降序、相同金额按 ID 升序取数。</li>
         </ul>
     </section>
 }
