@@ -20,9 +20,9 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
         {
             var exportColumns = ResolveFixedColumns(
                 PhoneColumn(),
-                ExcelColumn<DemoOrder>.Text("Status", "状态", row => row.Approved ? "已完成" : "待审批"),
-                ExcelColumn<DemoOrder>.Boolean("Approved", "已审核", row => row.Approved),
-                ExcelColumn<DemoOrder>.Text("ApprovalText", "审核标记", row => row.Approved ? "√" : "×"));
+                ExcelColumn<DemoOrder>.Text("Status", GetDisplayName(nameof(DemoOrder.Status)), row => row.Approved ? "已完成" : "待审批"),
+                ExcelColumn<DemoOrder>.Boolean("Approved", GetDisplayName(nameof(DemoOrder.Approved)), row => row.Approved),
+                ExcelColumn<DemoOrder>.Text("ApprovalText", GetDisplayName(nameof(DemoOrder.ApprovalText)), row => row.ApprovalText));
 
             var rows = OrderRows();
 

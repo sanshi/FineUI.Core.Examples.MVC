@@ -11,10 +11,10 @@
     @(f.Grid().ID("Grid1").Title("自定义导出值").ShowHeader(true).ShowBorder(true)
         .DataIDField("Id")
         .Columns(
-            f.RenderField().ColumnID("Phone").DataField("Phone").HeaderText(ExcelExampleData.Title("Phone")).Width(148),
-            f.RenderField().ColumnID("Status").DataField("Status").HeaderText(ExcelExampleData.Title("Status")).Width(148),
-            f.RenderField().ColumnID("Approved").DataField("Approved").HeaderText(ExcelExampleData.Title("Approved")).Width(148),
-            f.RenderField().ColumnID("ApprovalText").DataField("Approved").HeaderText(ExcelExampleData.Title("ApprovalText")).Width(148).RendererFunction("renderExcelApproved")
+            f.RenderFieldFor(order => order.Phone).ColumnID("Phone").Width(148),
+            f.RenderFieldFor(order => order.Status).ColumnID("Status").Width(148),
+            f.RenderFieldFor(order => order.Approved).ColumnID("Approved").Width(148),
+            f.RenderFieldFor(order => order.ApprovalText).ColumnID("ApprovalText").Width(148)
         )
         .DataSource(Model))
     <br />
@@ -29,10 +29,6 @@
         function onExportCurrent(event) {
             const form = document.getElementById('frmExcelExport');
             form.submit();
-        }
-
-        function renderExcelApproved(value) {
-            return value ? '√' : '×';
         }
     </script>
 }

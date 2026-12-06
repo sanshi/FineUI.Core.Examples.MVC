@@ -11,9 +11,9 @@
     @(f.Grid().ID("Grid1").Title("设置导出列的数据类型").ShowHeader(true).ShowBorder(true)
         .DataIDField("Id")
         .Columns(
-            f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExampleData.Title("OrderNo")).Width(178),
-            f.RenderField().ColumnID("Amount").DataField("Amount").HeaderText(ExcelExampleData.Title("Amount")).Width(148),
-            f.RenderField().ColumnID("CreatedAt").DataField("CreatedAt").HeaderText(ExcelExampleData.Title("CreatedAt")).Width(148).FieldType(FieldType.Date).Renderer(Renderer.Date).RendererArgument("yyyy-MM-dd")
+            f.RenderFieldFor(order => order.OrderNo).ColumnID("OrderNo").Width(178),
+            f.RenderFieldFor(order => order.Amount).ColumnID("Amount").Width(148),
+            f.RenderFieldFor(order => order.CreatedAt).ColumnID("CreatedAt").Width(148)
         )
         .DataSource(Model))
     <br />

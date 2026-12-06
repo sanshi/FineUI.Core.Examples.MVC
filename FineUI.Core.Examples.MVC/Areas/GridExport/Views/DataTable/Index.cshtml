@@ -12,8 +12,8 @@
 
         .Columns(
             f.RenderField().ColumnID("Name").DataField("Name").HeaderText("姓名").Width(148),
-            f.RenderField().ColumnID("Amount").DataField("Amount").HeaderText(ExcelExampleData.Title("Amount")).Width(148),
-            f.RenderField().ColumnID("CreatedAt").DataField("CreatedAt").HeaderText(ExcelExampleData.Title("CreatedAt")).Width(148).FieldType(FieldType.Date).Renderer(Renderer.Date).RendererArgument("yyyy-MM-dd")
+            f.RenderField().ColumnID("Amount").DataField("Amount").HeaderText("订单金额").Width(148),
+            f.RenderField().ColumnID("CreatedAt").DataField("CreatedAt").HeaderText("下单日期").Width(148).FieldType(FieldType.Date).Renderer(Renderer.Date).RendererArgument("yyyy-MM-dd")
         )
         .DataSource(Model))
     <br />
