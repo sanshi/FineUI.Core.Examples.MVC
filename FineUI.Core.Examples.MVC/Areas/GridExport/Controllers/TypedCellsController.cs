@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Threading.Tasks;
+using ExcelExportExamples;
 using FineUI.Core.Exporting;
 using Microsoft.AspNetCore.Mvc;
 using static ExcelExportExamples.ExcelExampleData;
@@ -17,7 +18,7 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Download()
         {
-            var exportColumns = ResolveFixedColumns(
+            var exportColumns = ExcelExportColumns<DemoOrder>.Create(
                 OrderNoColumn(),
                 AmountColumn(),
                 DateColumn());

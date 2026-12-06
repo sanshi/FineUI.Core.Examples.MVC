@@ -18,14 +18,15 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Download([FromForm] string[] columnIds)
         {
-            var profile = new ExcelProfile<DemoOrder>(new[]
+            var allowedColumns = new[]
             {
                 OrderNoColumn(),
                 CustomerColumn(),
                 AmountColumn(),
                 DateColumn()
-            });
-            if (!profile.TryResolveColumns(columnIds, out var exportColumns, out var message))
+            };
+
+            if (!ExcelExportColumns<DemoOrder>.TrySelect(allowedColumns, columnIds, out var exportColumns, out var message))
             {
                 return BadDownloadRequest(message);
             }

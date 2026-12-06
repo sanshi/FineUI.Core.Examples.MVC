@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Threading.Tasks;
+using ExcelExportExamples;
 using FineUI.Core.Exporting;
 using Microsoft.AspNetCore.Mvc;
 using static ExcelExportExamples.ExcelExampleData;
@@ -26,7 +27,7 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
                 return BadDownloadRequest("导出当前页时，请指定有效的页码。");
             }
 
-            var exportColumns = ResolveFixedColumns(
+            var exportColumns = ExcelExportColumns<DemoOrder>.Create(
                 OrderNoColumn(),
                 CustomerColumn(),
                 AmountColumn(),

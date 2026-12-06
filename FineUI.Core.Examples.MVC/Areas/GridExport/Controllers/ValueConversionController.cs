@@ -18,7 +18,7 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Download()
         {
-            var exportColumns = ResolveFixedColumns(
+            var exportColumns = ExcelExportColumns<DemoOrder>.Create(
                 PhoneColumn(),
                 ExcelColumn<DemoOrder>.Text("Status", GetDisplayName(nameof(DemoOrder.Status)), row => row.Approved ? "已完成" : "待审批"),
                 ExcelColumn<DemoOrder>.Boolean("Approved", GetDisplayName(nameof(DemoOrder.Approved)), row => row.Approved),

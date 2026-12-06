@@ -3,7 +3,6 @@ using System.Threading.Tasks;
 using System;
 using FineUI.Core.Exporting;
 using Microsoft.AspNetCore.Mvc;
-using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
 {
@@ -18,7 +17,7 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Download()
         {
-            var exportColumns = ResolveFixedColumns(
+            var exportColumns = ExcelExportColumns<DataRow>.Create(
                 ExcelColumn<DataRow>.Text("Name", "姓名", row => row.Field<string>("Name")),
                 ExcelColumn<DataRow>.Number("Amount", "订单金额", row => row.Field<decimal?>("Amount")),
                 ExcelColumn<DataRow>.Date("CreatedAt", "下单日期", row => row.Field<DateTime?>("CreatedAt")));

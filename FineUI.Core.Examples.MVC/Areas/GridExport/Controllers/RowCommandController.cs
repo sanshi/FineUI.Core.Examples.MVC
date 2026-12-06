@@ -23,7 +23,7 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
                 return BadDownloadRequest("请指定要导出的行。");
             }
 
-            var exportColumns = ResolveFixedColumns(
+            var exportColumns = ExcelExportColumns<DemoOrder>.Create(
                 OrderNoColumn(),
                 CustomerColumn(),
                 AmountColumn());
