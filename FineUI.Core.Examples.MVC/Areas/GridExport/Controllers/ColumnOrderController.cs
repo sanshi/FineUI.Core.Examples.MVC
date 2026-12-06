@@ -25,7 +25,7 @@ namespace FineUI.Core.Examples.MVC.Areas.GridExport.Controllers
                 AmountColumn(),
                 DateColumn()
             });
-            if (!profile.TryResolve(columnIds, out var exportColumns, out var message))
+            if (!profile.TryResolveColumns(columnIds, out var exportColumns, out var message))
             {
                 return BadDownloadRequest(message);
             }
